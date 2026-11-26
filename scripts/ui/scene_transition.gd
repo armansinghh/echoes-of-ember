@@ -1,6 +1,6 @@
 extends CanvasLayer
 
-const FADE_TIME := 0.3
+const FADE_TIME := 0.4
 
 @onready var fade: ColorRect = $Fade
 
