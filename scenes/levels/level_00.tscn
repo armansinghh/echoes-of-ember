@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://bpew4mxvlcxrq" path="res://scenes/entities/player.tscn" id="7_lq0d2"]
 [ext_resource type="PackedScene" uid="uid://dam3hq44d6mby" path="res://scenes/entities/lantern.tscn" id="8_7ehfh"]
 [ext_resource type="PackedScene" uid="uid://dwf5bg4jqy7xh" path="res://scenes/ui/pause_menu.tscn" id="9_dumt4"]
+[ext_resource type="Script" uid="uid://lrbnn7vngt2n" path="res://scripts/ui/hint_label.gd" id="11_j6jkn"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_6vcuh"]
 texture = ExtResource("5_7smhd")
@@ -113,3 +114,25 @@ grow_vertical = 2
 text = "Ember Reached the Lantern!"
 
 [node name="PauseMenu" parent="." unique_id=670762068 instance=ExtResource("9_dumt4")]
+
+[node name="HintMove" type="Label" parent="." unique_id=140852306 node_paths=PackedStringArray("player")]
+offset_left = 100.0
+offset_top = 170.0
+offset_right = 223.0
+offset_bottom = 193.0
+theme_override_font_sizes/font_size = 12
+text = "Press A/D to move"
+script = ExtResource("11_j6jkn")
+player = NodePath("../Player")
+
+[node name="HintJump" type="Label" parent="." unique_id=19008602 node_paths=PackedStringArray("player")]
+offset_left = 300.0
+offset_top = 170.0
+offset_right = 423.0
+offset_bottom = 193.0
+theme_override_font_sizes/font_size = 12
+text = "Press Space to Jump"
+script = ExtResource("11_j6jkn")
+player = NodePath("../Player")
+appear_x = 350.0
+disappear_x = 500.0
