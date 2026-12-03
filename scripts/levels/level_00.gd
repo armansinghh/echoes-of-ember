@@ -21,3 +21,5 @@ func _ready() -> void:
 func _on_lantern_reached() -> void:
 	win_label.show()
 	$Player.set_physics_process(false)
+	await get_tree().create_timer(1.5).timeout
+	SceneTransition.change_scene("res://scenes/ui/level_select.tscn")
