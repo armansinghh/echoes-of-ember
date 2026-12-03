@@ -98,6 +98,29 @@ color = Color(0.023529412, 0.043137256, 0.09803922, 1)
 [node name="Frost" parent="." unique_id=1540049218 instance=ExtResource("6_fsoq6")]
 position = Vector2(1435, 265)
 
+[node name="HintMove" type="Label" parent="." unique_id=140852306 node_paths=PackedStringArray("player")]
+offset_left = 100.0
+offset_top = 170.0
+offset_right = 223.0
+offset_bottom = 193.0
+theme_override_font_sizes/font_size = 12
+text = "Press A/D to move"
+script = ExtResource("11_j6jkn")
+player = NodePath("../Player")
+disappear_x = 250.0
+
+[node name="HintJump" type="Label" parent="." unique_id=19008602 node_paths=PackedStringArray("player")]
+offset_left = 350.0
+offset_top = 170.0
+offset_right = 473.0
+offset_bottom = 193.0
+theme_override_font_sizes/font_size = 12
+text = "Press Space to Jump"
+script = ExtResource("11_j6jkn")
+player = NodePath("../Player")
+appear_x = 325.0
+disappear_x = 500.0
+
 [node name="Player" parent="." unique_id=1823695065 instance=ExtResource("7_lq0d2")]
 position = Vector2(70, -36)
 
@@ -122,25 +145,3 @@ grow_vertical = 2
 text = "Ember Reached the Lantern!"
 
 [node name="PauseMenu" parent="." unique_id=670762068 instance=ExtResource("9_dumt4")]
-
-[node name="HintMove" type="Label" parent="." unique_id=140852306 node_paths=PackedStringArray("player")]
-offset_left = 100.0
-offset_top = 170.0
-offset_right = 223.0
-offset_bottom = 193.0
-theme_override_font_sizes/font_size = 12
-text = "Press A/D to move"
-script = ExtResource("11_j6jkn")
-player = NodePath("../Player")
-
-[node name="HintJump" type="Label" parent="." unique_id=19008602 node_paths=PackedStringArray("player")]
-offset_left = 300.0
-offset_top = 170.0
-offset_right = 423.0
-offset_bottom = 193.0
-theme_override_font_sizes/font_size = 12
-text = "Press Space to Jump"
-script = ExtResource("11_j6jkn")
-player = NodePath("../Player")
-appear_x = 350.0
-disappear_x = 500.0
