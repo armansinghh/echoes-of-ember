@@ -49,7 +49,7 @@ func die() -> void:
 	dying = true
 	set_physics_process(false)	
 	ember.modulate = Color(1.0, 0.45, 0.45)
-	$Camera2D.shake(3.0, 0.4)
+	$Camera2D.shake(8.0, 0.4)
 	await get_tree().create_timer(0.35).timeout
 	respawn()
 

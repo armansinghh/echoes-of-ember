@@ -87,6 +87,14 @@ tile_set = SubResource("TileSet_v63yy")
 tile_map_data = PackedByteArray("AAAYAAIAAAAAAAAAAAAZAAIAAAABAAAAAAAaAAIAAAADAAAAAAAbAAIAAAACAAAAAAAcAAIAAAAAAAAAAAAdAAIAAAABAAAAAAAeAAIAAAADAAAAAAAfAAIAAAADAAAAAAAgAAIAAAABAAAAAAAhAAIAAAACAAAAAAAiAAIAAAAAAAAAAAA=")
 tile_set = SubResource("TileSet_dxo1n")
 
+[node name="FloorFill" type="ColorRect" parent="." unique_id=1173123928]
+offset_left = 896.0
+offset_top = 360.0
+offset_right = 1794.0
+offset_bottom = 400.0
+mouse_filter = 2
+color = Color(0.023529412, 0.043137256, 0.09803922, 1)
+
 [node name="Frost" parent="." unique_id=1540049218 instance=ExtResource("6_fsoq6")]
 position = Vector2(1435, 265)
 
