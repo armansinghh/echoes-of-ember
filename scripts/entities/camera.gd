@@ -6,6 +6,9 @@ extends Camera2D
 @onready var target: Node2D = get_parent()
 
 var cam_pos: Vector2
+var shake_time := 0.0
+var shake_total := 0.0
+var shake_strength := 0.0
 
 func _ready() -> void:
 	top_level = true
@@ -15,6 +18,11 @@ func _ready() -> void:
 func snap_to_target() -> void:
 	cam_pos = target.global_position
 	global_position = _snap(cam_pos)
+	
+func shake(strength: float, duration: float) -> void:
+	shake_strength = strength
+	shake_total = duration
+	shake_time = duration
 
 func _process(delta: float) -> void:
 	var weight: float = 1.0 - exp(-speed * delta)
@@ -22,6 +30,12 @@ func _process(delta: float) -> void:
 	cam_pos.x = _lerp_overshoot(cam_pos.x, goal.x, weight, overshoot)
 	cam_pos.y = _lerp_overshoot(cam_pos.y, goal.y, weight, overshoot)
 	global_position = _snap(cam_pos)
+	if shake_time > 0.0:
+		shake_time -= delta
+		var k := maxf(shake_time, 0.0) / shake_total
+		offset = (Vector2(randf_range(-1.0, 1.0), randf_range(-1.0, 1.0)) * shake_strength * k).round()
+	else:
+		offset = Vector2.ZERO
 
 func _lerp_overshoot(from: float, to: float, weight: float, over: float) -> float:
 	var d: float = to - from

@@ -12,6 +12,7 @@ const FALL_LIMIT := 560.0
 
 var spawn_position: Vector2
 var fire_base: Vector2
+var dying := false
 
 func _ready() -> void:
 	spawn_position = global_position
@@ -42,8 +43,22 @@ func _physics_process(delta: float) -> void:
 	if global_position.y > FALL_LIMIT:
 		respawn()
 
+func die() -> void:
+	if dying:
+		return
+	dying = true
+	set_physics_process(false)	
+	ember.modulate = Color(1.0, 0.45, 0.45)
+	$Camera2D.shake(3.0, 0.4)
+	await get_tree().create_timer(0.35).timeout
+	respawn()
+
 func respawn() -> void:
 	global_position = spawn_position
 	velocity = Vector2.ZERO
+	ember.modulate = Color.WHITE
 	reset_physics_interpolation()
 	$Camera2D.snap_to_target()
+	dying = false
+	set_physics_process(true)
+	
