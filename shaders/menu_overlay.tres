@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://3hcy5enrxx4f"]
+
+[ext_resource type="Shader" uid="uid://cm8h2xh5trty6" path="res://scenes/ui/menu_background.gdshader" id="1_4ycng"]
+
+[resource]
+shader = ExtResource("1_4ycng")
+shader_parameter/blur = 2.000000095
+shader_parameter/dim = 0.450000021375
+shader_parameter/vignette = 0.750000035625
+shader_parameter/tint = Color(0, 0, 0, 1)
