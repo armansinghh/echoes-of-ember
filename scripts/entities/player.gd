@@ -4,7 +4,7 @@ const MAX_SPEED := 200.0
 const ACCEL := 1200.0
 const FRICTION := 1000.0
 const GRAVITY := 800.0
-const JUMP_VELOCITY := -300.0
+const JUMP_VELOCITY := -325.0
 const FALL_LIMIT := 560.0
 
 @onready var ember: AnimatedSprite2D = $Ember
