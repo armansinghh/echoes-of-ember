@@ -1,7 +1,7 @@
 extends Node2D
 
 @export var level_height := 360
-@export var headroom := 0 #for later
+@export var headroom := 300
 
 @onready var win_label: Label = $UI/WinLabel
 @onready var camera: Camera2D = $Player/Camera2D
