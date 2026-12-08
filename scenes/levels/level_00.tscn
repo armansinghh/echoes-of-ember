@@ -46,6 +46,50 @@ tile_size = Vector2i(64, 64)
 physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_cct7i")
 
+[sub_resource type="Gradient" id="Gradient_fsoq6"]
+colors = PackedColorArray(0, 0, 0, 0, 0.09368248, 0.12797186, 0.20417042, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_7smhd"]
+noise_type = 0
+seed = 2
+frequency = 0.06
+fractal_gain = 0.75
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_fsoq6"]
+height = 128
+noise = SubResource("FastNoiseLite_7smhd")
+color_ramp = SubResource("Gradient_fsoq6")
+seamless = true
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_j6jkn"]
+noise_type = 0
+seed = 1
+frequency = 0.06
+fractal_gain = 0.75
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_gfjph"]
+height = 128
+noise = SubResource("FastNoiseLite_j6jkn")
+color_ramp = SubResource("Gradient_fsoq6")
+seamless = true
+
+[sub_resource type="Gradient" id="Gradient_j6jkn"]
+offsets = PackedFloat32Array(0.2139423, 1)
+colors = PackedColorArray(0, 0, 0, 1, 0.050980393, 0.07450981, 0.15294118, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_v63yy"]
+gradient = SubResource("Gradient_j6jkn")
+fill_to = Vector2(0, 1)
+
+[sub_resource type="Gradient" id="Gradient_gfjph"]
+offsets = PackedFloat32Array(0, 0.99278843, 1)
+colors = PackedColorArray(0, 0, 0, 0, 0.14786255, 0.1916951, 0.29031834, 0.9490196, 0.09368248, 0.12797186, 0.20417042, 1)
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_7smhd"]
+height = 128
+noise = SubResource("FastNoiseLite_7smhd")
+color_ramp = SubResource("Gradient_gfjph")
+
 [node name="Level00" type="Node2D" unique_id=162729401]
 script = ExtResource("1_76l1x")
 
@@ -80,20 +124,121 @@ centered = false
 
 [node name="TileMapBottom" type="TileMapLayer" parent="." unique_id=705666215]
 position = Vector2(128, 232)
-tile_map_data = PackedByteArray("AAAQAAEAAAADAAAAAAAUAAEAAAABAAAAAAARAAEAAAACAAAAAAASAAEAAAAAAAAAAAATAAEAAAADAAAAAAD+/wEAAAAAAAAAAAD//wEAAAABAAAAAAAAAAEAAAACAAAAAAABAAEAAAAAAAAAAAACAAEAAAADAAAAAAADAAEAAAAAAAAAAAAEAAEAAAABAAAAAAAFAAEAAAADAAAAAAAGAAEAAAAAAAAAAAAHAAEAAAABAAAAAAAIAAEAAAACAAAAAAAJAAEAAAADAAAAAAAKAAEAAAAAAAAAAAALAAEAAAACAAAAAAAMAAEAAAAAAAAAAAANAAEAAAADAAAAAAAVAAEAAAAAAAAAAAAWAAEAAAABAAAAAAAXAAEAAAACAAAAAAAYAAEAAAAAAAAAAAAZAAEAAAADAAAAAAAaAAEAAAAAAAAAAAAbAAEAAAABAAAAAAAcAAEAAAADAAAAAAAdAAEAAAAAAAAAAAAeAAEAAAABAAAAAAAfAAEAAAACAAAAAAAgAAEAAAADAAAAAAAhAAEAAAAAAAAAAAAiAAEAAAACAAAAAAAjAAEAAAAAAAAAAAAkAAEAAAADAAAAAAA=")
+tile_map_data = PackedByteArray("AAAQAAEAAAADAAAAAAAUAAEAAAABAAAAAAARAAEAAAACAAAAAAASAAEAAAAAAAAAAAATAAEAAAADAAAAAAD+/wEAAAAAAAAAAAD//wEAAAABAAAAAAAAAAEAAAACAAAAAAABAAEAAAAAAAAAAAACAAEAAAADAAAAAAADAAEAAAAAAAAAAAAEAAEAAAABAAAAAAAFAAEAAAADAAAAAAAGAAEAAAAAAAAAAAAHAAEAAAABAAAAAAAIAAEAAAACAAAAAAAJAAEAAAADAAAAAAAKAAEAAAAAAAAAAAALAAEAAAACAAAAAAAMAAEAAAAAAAAAAAANAAEAAAADAAAAAAAVAAEAAAAAAAAAAAAkAAEAAAADAAAAAAAWAAEAAAABAAAAAAAXAAAAAAACAAAAAAAYAAAAAAAAAAAAAAAZAP//AAADAAAAAAAaAP//AAAAAAAAAAAbAP//AAABAAAAAAAcAP//AAADAAAAAAAdAP//AAAAAAAAAAAeAP//AAABAAAAAAAfAP//AAACAAAAAAAgAP//AAADAAAAAAAhAAAAAAAAAAAAAAAiAAAAAAACAAAAAAAjAAAAAAAAAAAAAAAlAAEAAAACAAAAAAAqAAEAAAACAAAAAAAmAAEAAAAAAAAAAAAnAAEAAAACAAAAAAAoAAEAAAADAAAAAAApAAEAAAAAAAAAAAA=")
 tile_set = SubResource("TileSet_v63yy")
 
 [node name="TileMapTop" type="TileMapLayer" parent="." unique_id=207242549]
-tile_map_data = PackedByteArray("AAAYAAIAAAAAAAAAAAAZAAIAAAABAAAAAAAaAAIAAAADAAAAAAAbAAIAAAACAAAAAAAcAAIAAAAAAAAAAAAdAAIAAAABAAAAAAAeAAIAAAADAAAAAAAfAAIAAAADAAAAAAAgAAIAAAABAAAAAAAhAAIAAAACAAAAAAAiAAIAAAAAAAAAAAA=")
+position = Vector2(0, -152)
+tile_map_data = PackedByteArray("AAAaAAIAAAADAAAAAAAbAAIAAAACAAAAAAAcAAIAAAAAAAAAAAAdAAIAAAABAAAAAAAeAAIAAAADAAAAAAAfAAIAAAADAAAAAAAgAAIAAAABAAAAAAAhAAIAAAACAAAAAAAiAAIAAAAAAAAAAAAjAAIAAAAAAAAAAAAkAAIAAAABAAAAAAAZAAIAAAACAAAAAAAlAAIAAAABAAAAAAA=")
 tile_set = SubResource("TileSet_dxo1n")
 
-[node name="FloorFill" type="ColorRect" parent="." unique_id=1173123928]
-offset_left = 896.0
-offset_top = 360.0
-offset_right = 1794.0
-offset_bottom = 400.0
+[node name="BottomFills" type="Node2D" parent="." unique_id=232028972]
+position = Vector2(896, 360)
+
+[node name="NoiseZone6" type="TextureRect" parent="BottomFills" unique_id=882075293]
+offset_left = 1529.0
+offset_top = -41.0
+offset_right = 1984.0
+offset_bottom = 8.0
+texture = SubResource("NoiseTexture2D_fsoq6")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="FloorZone5" type="ColorRect" parent="BottomFills" unique_id=1638221572]
+offset_left = 1344.0
+offset_top = -64.0
+offset_right = 1536.0
+offset_bottom = 8.0
 mouse_filter = 2
 color = Color(0.023529412, 0.043137256, 0.09803922, 1)
+
+[node name="NoiseZone5" type="TextureRect" parent="BottomFills" unique_id=1340062619]
+offset_left = 1344.0
+offset_top = -106.0
+offset_right = 1536.0
+offset_bottom = 8.0
+texture = SubResource("NoiseTexture2D_gfjph")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="FloorZone4" type="ColorRect" parent="BottomFills" unique_id=1030355854]
+offset_left = 832.0
+offset_top = -128.0
+offset_right = 1344.0
+offset_bottom = 8.0
+mouse_filter = 2
+color = Color(0.023529412, 0.043137256, 0.09803922, 1)
+
+[node name="NoiseZone4" type="TextureRect" parent="BottomFills" unique_id=1320909605]
+offset_left = 834.0
+offset_top = -170.0
+offset_right = 1344.0
+offset_bottom = 8.0
+texture = SubResource("NoiseTexture2D_fsoq6")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="FloorFill2" type="ColorRect" parent="BottomFills" unique_id=2002597483]
+offset_left = 704.0
+offset_top = -64.0
+offset_right = 832.0
+offset_bottom = 8.0
+mouse_filter = 2
+color = Color(0.023529412, 0.043137256, 0.09803922, 1)
+
+[node name="NoiseZone3" type="TextureRect" parent="BottomFills" unique_id=1208082047]
+offset_left = 706.0
+offset_top = -106.0
+offset_right = 837.0
+offset_bottom = 8.0
+texture = SubResource("NoiseTexture2D_fsoq6")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="FloorZone2" type="ColorRect" parent="BottomFills" unique_id=1173123928]
+offset_left = 256.0
+offset_right = 704.0
+offset_bottom = 8.0
+mouse_filter = 2
+color = Color(0.023529412, 0.043137256, 0.09803922, 1)
+
+[node name="NoiseZone2" type="TextureRect" parent="BottomFills" unique_id=820832439]
+offset_left = 258.0
+offset_top = -42.0
+offset_right = 708.0
+offset_bottom = 8.0
+texture = SubResource("NoiseTexture2D_fsoq6")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="NoiseZone1" type="TextureRect" parent="BottomFills" unique_id=317113022]
+offset_left = -894.0
+offset_top = -42.0
+offset_right = 126.0
+offset_bottom = 8.0
+texture = SubResource("NoiseTexture2D_fsoq6")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="TopFills" type="Node2D" parent="." unique_id=1681833746]
+position = Vector2(896, 360)
+
+[node name="TextureRect" type="TextureRect" parent="TopFills" unique_id=1599070296]
+offset_left = 704.0
+offset_top = -462.0
+offset_right = 1536.0
+offset_bottom = -384.0
+texture = SubResource("GradientTexture2D_v63yy")
+expand_mode = 1
+
+[node name="NoiseRect1" type="TextureRect" parent="TopFills" unique_id=100085188]
+offset_left = 704.0
+offset_top = -462.0
+offset_right = 1536.0
+offset_bottom = -342.0
+texture = SubResource("NoiseTexture2D_7smhd")
+expand_mode = 1
+stretch_mode = 1
 
 [node name="Frost" parent="." unique_id=1540049218 instance=ExtResource("6_fsoq6")]
 position = Vector2(1435, 265)
@@ -118,14 +263,13 @@ theme_override_font_sizes/font_size = 12
 text = "Press Space to Jump"
 script = ExtResource("11_j6jkn")
 player = NodePath("../Player")
-appear_x = 325.0
-disappear_x = 500.0
+appear_x = 250.0
 
 [node name="Player" parent="." unique_id=1823695065 instance=ExtResource("7_lq0d2")]
-position = Vector2(70, -36)
+position = Vector2(70.00001, 255)
 
 [node name="Lantern" parent="." unique_id=1254915052 instance=ExtResource("8_7ehfh")]
-position = Vector2(2363, 226)
+position = Vector2(2820, 221)
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=904690007]
 
@@ -145,3 +289,4 @@ grow_vertical = 2
 text = "Ember Reached the Lantern!"
 
 [node name="PauseMenu" parent="." unique_id=670762068 instance=ExtResource("9_dumt4")]
+visible = false
