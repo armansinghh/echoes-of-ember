@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://bf0warg1k2bos"]
+
+[ext_resource type="Texture2D" uid="uid://junk66lvwv1i" path="res://assets/images/environment/leak-tile.png" id="1_f4j8h"]
+[ext_resource type="Script" uid="uid://bioa1b6of1wkf" path="res://scripts/entities/leak_tile.gd" id="1_pxrld"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pxrld"]
+atlas = ExtResource("1_f4j8h")
+region = Rect2(0, 0, 64, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_67r76"]
+atlas = ExtResource("1_f4j8h")
+region = Rect2(64, 0, 64, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5qfcs"]
+atlas = ExtResource("1_f4j8h")
+region = Rect2(128, 0, 64, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dk4lw"]
+atlas = ExtResource("1_f4j8h")
+region = Rect2(192, 0, 64, 96)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_v63yy"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pxrld")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_67r76")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5qfcs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dk4lw")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 4.0
+}]
+
+[node name="LeakTile" type="Node2D" unique_id=1156968637]
+script = ExtResource("1_pxrld")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=539851424]
+sprite_frames = SubResource("SpriteFrames_v63yy")
+
+[node name="DropPoint" type="Marker2D" parent="." unique_id=659270271]
+position = Vector2(0, 32)
