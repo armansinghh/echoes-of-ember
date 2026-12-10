@@ -129,7 +129,7 @@ centered = false
 
 [node name="TileMapBottom" type="TileMapLayer" parent="." unique_id=705666215]
 position = Vector2(128, 232)
-tile_map_data = PackedByteArray("AAAQAAEAAAAEAAAAAAAUAAEAAAABAAAAAAARAAEAAAACAAAAAAASAAEAAAAAAAAAAAATAAEAAAADAAAAAAD+/wEAAAAAAAAAAAD//wEAAAABAAAAAAAAAAEAAAACAAAAAAABAAEAAAAAAAAAAAACAAEAAAADAAAAAAADAAEAAAAAAAAAAAAEAAEAAAABAAAAAAAFAAEAAAADAAAAAAAGAAEAAAAAAAAAAAAHAAEAAAABAAAAAAAIAAEAAAACAAAAAAAJAAEAAAADAAAAAAAKAAEAAAAAAAAAAAALAAEAAAACAAAAAAAMAAEAAAAAAAAAAAANAAEAAAAFAAAAABAVAAEAAAAAAAAAAAAkAAEAAAADAAAAAAAWAAEAAAABAAAAAAAYAAAAAAAAAAAAAAAZAP//AAAFAAAAAAAaAP//AAAAAAAAAAAbAP//AAABAAAAAAAcAP//AAADAAAAAAAdAP//AAAAAAAAAAAeAP//AAABAAAAAAAfAP//AAACAAAAAAAgAP//AAAEAAAAABAhAAAAAAAFAAAAABAiAAAAAAACAAAAAAAlAAEAAAACAAAAAAAqAAEAAAACAAAAAAAmAAEAAAAAAAAAAAAnAAEAAAACAAAAAAAoAAEAAAADAAAAAAApAAEAAAAAAAAAAAAXAAAAAAAEAAAAAAAjAAAAAAAEAAAAABA=")
+tile_map_data = PackedByteArray("AAAQAAEAAAAEAAAAAAAUAAEAAAABAAAAAAARAAEAAAACAAAAAAASAAEAAAAAAAAAAAATAAEAAAADAAAAAAD+/wEAAAAAAAAAAAD//wEAAAABAAAAAAAAAAEAAAACAAAAAAABAAEAAAAAAAAAAAACAAEAAAADAAAAAAADAAEAAAAAAAAAAAAEAAEAAAABAAAAAAAFAAEAAAADAAAAAAAGAAEAAAAAAAAAAAAHAAEAAAABAAAAAAAIAAEAAAACAAAAAAAJAAEAAAADAAAAAAAKAAEAAAAAAAAAAAALAAEAAAACAAAAAAAMAAEAAAAAAAAAAAANAAEAAAAFAAAAABAVAAEAAAAAAAAAAAAkAAEAAAADAAAAAAAWAAEAAAABAAAAAAAYAAAAAAAAAAAAAAAZAP//AAAFAAAAAAAaAP//AAAAAAAAAAAbAP//AAABAAAAAAAcAP//AAADAAAAAAAdAP//AAAAAAAAAAAeAP//AAABAAAAAAAfAP//AAACAAAAAAAgAP//AAAEAAAAABAhAAAAAAABAAAAAAAiAAAAAAACAAAAAAAlAAEAAAACAAAAAAAqAAEAAAACAAAAAAAmAAEAAAAAAAAAAAAnAAEAAAACAAAAAAAoAAEAAAADAAAAAAApAAEAAAAAAAAAAAAXAAAAAAAEAAAAAAAjAAAAAAAEAAAAABA=")
 tile_set = SubResource("TileSet_v63yy")
 
 [node name="TileMapTop" type="TileMapLayer" parent="." unique_id=207242549]
@@ -160,15 +160,6 @@ offset_bottom = 8.0
 mouse_filter = 2
 color = Color(0.023529412, 0.043137256, 0.09803922, 1)
 
-[node name="NoiseZone5" type="TextureRect" parent="BottomFills" unique_id=1340062619]
-offset_left = 1344.0
-offset_top = -106.0
-offset_right = 1536.0
-offset_bottom = 8.0
-texture = SubResource("NoiseTexture2D_gfjph")
-expand_mode = 1
-stretch_mode = 1
-
 [node name="FloorZone4" type="ColorRect" parent="BottomFills" unique_id=1030355854]
 offset_left = 832.0
 offset_top = -128.0
@@ -177,10 +168,19 @@ offset_bottom = 8.0
 mouse_filter = 2
 color = Color(0.023529412, 0.043137256, 0.09803922, 1)
 
+[node name="NoiseZone5" type="TextureRect" parent="BottomFills" unique_id=1340062619]
+offset_left = 1338.0
+offset_top = -106.0
+offset_right = 1536.0
+offset_bottom = 8.0
+texture = SubResource("NoiseTexture2D_gfjph")
+expand_mode = 1
+stretch_mode = 1
+
 [node name="NoiseZone4" type="TextureRect" parent="BottomFills" unique_id=1320909605]
 offset_left = 834.0
 offset_top = -170.0
-offset_right = 1344.0
+offset_right = 1342.0
 offset_bottom = 8.0
 texture = SubResource("NoiseTexture2D_fsoq6")
 expand_mode = 1
@@ -197,7 +197,7 @@ color = Color(0.023529412, 0.043137256, 0.09803922, 1)
 [node name="NoiseZone3" type="TextureRect" parent="BottomFills" unique_id=1208082047]
 offset_left = 706.0
 offset_top = -106.0
-offset_right = 837.0
+offset_right = 842.0
 offset_bottom = 8.0
 texture = SubResource("NoiseTexture2D_fsoq6")
 expand_mode = 1
@@ -272,6 +272,46 @@ text = "Press Space to Jump"
 script = ExtResource("11_j6jkn")
 player = NodePath("../Player")
 appear_x = 250.0
+
+[node name="HintJump2" type="Label" parent="." unique_id=2053690280 node_paths=PackedStringArray("player")]
+offset_left = 1072.0
+offset_top = 170.0
+offset_right = 1102.0
+offset_bottom = 193.0
+theme_override_font_sizes/font_size = 12
+text = "Jump!"
+script = ExtResource("11_j6jkn")
+player = NodePath("../Player")
+appear_x = 964.0
+disappear_x = 1128.0
+fade_time = 0.4
+
+[node name="HintJump3" type="Label" parent="." unique_id=1799945234 node_paths=PackedStringArray("player")]
+offset_left = 1416.0
+offset_top = 170.0
+offset_right = 1446.0
+offset_bottom = 193.0
+theme_override_font_sizes/font_size = 12
+text = "Jump!"
+script = ExtResource("11_j6jkn")
+player = NodePath("../Player")
+appear_x = 1304.0
+disappear_x = 1492.0
+fade_time = 0.4
+
+[node name="SubHint" type="Label" parent="HintJump3" unique_id=525052134 node_paths=PackedStringArray("player")]
+layout_mode = 0
+offset_left = -30.0
+offset_top = 17.0
+offset_right = 66.0
+offset_bottom = 30.0
+theme_override_font_sizes/font_size = 8
+text = "Tip: Avoid the longest horns"
+script = ExtResource("11_j6jkn")
+player = NodePath("../../Player")
+appear_x = 1304.0
+disappear_x = 1492.0
+fade_time = 0.4
 
 [node name="Player" parent="." unique_id=1823695065 instance=ExtResource("7_lq0d2")]
 position = Vector2(70.00001, 255)

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cqaq7cx6wsgd2"
-path="res://.godot/imported/mid-ruins(old).png-1777a7c5af7cb5711ecc98548980b814.ctex"
+uid="uid://dbysvqgxldfdh"
+path="res://.godot/imported/mid-ruins_V2.png-60f52b3e79903aa8dd05c4fd60f1d341.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/images/background/mid-ruins(old).png"
-dest_files=["res://.godot/imported/mid-ruins(old).png-1777a7c5af7cb5711ecc98548980b814.ctex"]
+source_file="res://assets/images/background/mid-ruins_V2.png"
+dest_files=["res://.godot/imported/mid-ruins_V2.png-60f52b3e79903aa8dd05c4fd60f1d341.ctex"]
 
 [params]
 
