@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://doefelc2npib7"]
+
+[ext_resource type="Texture2D" uid="uid://cx0k2acn42km3" path="res://assets/images/hazards/droplet.png" id="1_ddxah"]
+[ext_resource type="Script" uid="uid://dmy53kllnq1cn" path="res://scripts/entities/droplet.gd" id="1_qg5h3"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qg5h3"]
+atlas = ExtResource("1_ddxah")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rs85i"]
+atlas = ExtResource("1_ddxah")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gfqhe"]
+atlas = ExtResource("1_ddxah")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gaxo5"]
+atlas = ExtResource("1_ddxah")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7b3c6"]
+atlas = ExtResource("1_ddxah")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_v63yy"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qg5h3")
+}],
+"loop": 0,
+"name": &"fall",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rs85i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gfqhe")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gaxo5")
+}],
+"loop": 0,
+"name": &"splash",
+"speed": 6.67
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7b3c6")
+}],
+"loop": 0,
+"name": &"start",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ebpyq"]
+size = Vector2(18, 24)
+
+[node name="Droplet" type="Area2D" unique_id=1507232525]
+script = ExtResource("1_qg5h3")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=1520311062]
+position = Vector2(0, 12)
+sprite_frames = SubResource("SpriteFrames_v63yy")
+animation = &"fall"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=893884263]
+position = Vector2(0, 12)
+shape = SubResource("RectangleShape2D_ebpyq")
