@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://bs2bhhrfk1d6c"]
+
+[ext_resource type="Texture2D" uid="uid://dwhtlh8ha8yfh" path="res://assets/images/hazards/moth.png" id="1_kijni"]
+[ext_resource type="Script" uid="uid://nfbshd46hx5h" path="res://scripts/entities/moth.gd" id="1_ywfv5"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ywfv5"]
+atlas = ExtResource("1_kijni")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kej18"]
+atlas = ExtResource("1_kijni")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ju48a"]
+atlas = ExtResource("1_kijni")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ry4yg"]
+atlas = ExtResource("1_kijni")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_v63yy"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ywfv5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kej18")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ju48a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ry4yg")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 8.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ebpyq"]
+
+[node name="Moth" type="Area2D" unique_id=842274902]
+script = ExtResource("1_ywfv5")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=156254926]
+sprite_frames = SubResource("SpriteFrames_v63yy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=954763212]
+position = Vector2(-1, 2)
+shape = SubResource("CircleShape2D_ebpyq")

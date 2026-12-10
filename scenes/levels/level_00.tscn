@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://bpew4mxvlcxrq" path="res://scenes/entities/player.tscn" id="7_lq0d2"]
 [ext_resource type="PackedScene" uid="uid://dam3hq44d6mby" path="res://scenes/entities/lantern.tscn" id="8_7ehfh"]
 [ext_resource type="PackedScene" uid="uid://dwf5bg4jqy7xh" path="res://scenes/ui/pause_menu.tscn" id="9_dumt4"]
+[ext_resource type="PackedScene" uid="uid://bs2bhhrfk1d6c" path="res://scenes/entities/moth.tscn" id="10_7smhd"]
 [ext_resource type="Script" uid="uid://lrbnn7vngt2n" path="res://scripts/ui/hint_label.gd" id="11_j6jkn"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_6vcuh"]
@@ -312,6 +313,9 @@ player = NodePath("../../Player")
 appear_x = 1304.0
 disappear_x = 1492.0
 fade_time = 0.4
+
+[node name="Moth" parent="." unique_id=842274902 instance=ExtResource("10_7smhd")]
+position = Vector2(2205, 132)
 
 [node name="Player" parent="." unique_id=1823695065 instance=ExtResource("7_lq0d2")]
 position = Vector2(70.00001, 255)
