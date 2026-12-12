@@ -130,9 +130,14 @@ scale = Vector2(1.5, 1.75)
 texture = ExtResource("4_gfjph")
 centered = false
 
+[node name="Moth" parent="." unique_id=842274902 node_paths=PackedStringArray("player", "warning") instance=ExtResource("10_7smhd")]
+position = Vector2(2212, 10)
+player = NodePath("../Player")
+warning = NodePath("../UI/RunLabel")
+
 [node name="TileMapBottom" type="TileMapLayer" parent="." unique_id=705666215]
 position = Vector2(128, 232)
-tile_map_data = PackedByteArray("AAAQAAEAAAAEAAAAAAAUAAEAAAABAAAAAAARAAEAAAACAAAAAAASAAEAAAAAAAAAAAATAAEAAAADAAAAAAD+/wEAAAAAAAAAAAD//wEAAAABAAAAAAAAAAEAAAACAAAAAAABAAEAAAAAAAAAAAACAAEAAAADAAAAAAADAAEAAAAAAAAAAAAEAAEAAAABAAAAAAAFAAEAAAADAAAAAAAGAAEAAAAAAAAAAAAHAAEAAAABAAAAAAAIAAEAAAACAAAAAAAJAAEAAAADAAAAAAAKAAEAAAAAAAAAAAALAAEAAAACAAAAAAAMAAEAAAAAAAAAAAANAAEAAAAFAAAAABAVAAEAAAAAAAAAAAAkAAEAAAADAAAAAAAWAAEAAAABAAAAAAAYAAAAAAAAAAAAAAAZAP//AAAFAAAAAAAaAP//AAAAAAAAAAAbAP//AAABAAAAAAAcAP//AAADAAAAAAAdAP//AAAAAAAAAAAeAP//AAABAAAAAAAfAP//AAACAAAAAAAgAP//AAAEAAAAABAhAAAAAAABAAAAAAAiAAAAAAACAAAAAAAlAAEAAAACAAAAAAAmAAEAAAAAAAAAAAAnAAEAAAACAAAAAAAoAAEAAAAEAAAAABAXAAAAAAAEAAAAAAAjAAAAAAAEAAAAABAXAAEAAAAGAAAAAAAZAAAAAAAGAAAAAAAjAAEAAAAGAAAAABAiAAEAAAAHAAAAAAAhAAEAAAAHAAAAAAAgAAAAAAAGAAAAABAYAAEAAAAHAAAAAAAZAAEAAAAHAAAAAAAaAAEAAAAHAAAAAAAbAAEAAAAHAAAAAAAcAAEAAAAHAAAAAAAdAAEAAAAHAAAAAAAeAAEAAAAHAAAAAAAgAAEAAAAHAAAAAAAfAAEAAAAHAAAAAAAfAAAAAAAHAAAAAAAeAAAAAAAHAAAAAAAcAAAAAAAHAAAAAAAbAAAAAAAHAAAAAAAaAAAAAAAHAAAAAAAdAAAAAAAHAAAAAAAQAAIAAAAHAAAAAAARAAIAAAAHAAAAAAASAAIAAAAHAAAAAAATAAIAAAAHAAAAAAAUAAIAAAAHAAAAAAAVAAIAAAAHAAAAAAAWAAIAAAAHAAAAAAAXAAIAAAAHAAAAAAAjAAIAAAAHAAAAAAAkAAIAAAAHAAAAAAAlAAIAAAAHAAAAAAAmAAIAAAAHAAAAAAAnAAIAAAAHAAAAAAAoAAIAAAAHAAAAAAAsAAEAAAABAAAAAAArAAEAAAAFAAAAAAAvAAEAAAABAAAAAAAtAAEAAAADAAAAAAAuAAEAAAAAAAAAAAAwAAEAAAAAAAAAAAAxAAEAAAADAAAAAAArAAIAAAAHAAAAAAAsAAIAAAAHAAAAAAAtAAIAAAAHAAAAAAAuAAIAAAAHAAAAAAAvAAIAAAAHAAAAAAAwAAIAAAAHAAAAAAAxAAIAAAAHAAAAAAAyAAEAAAAAAAAAAAAzAAEAAAABAAAAAAA0AAEAAAACAAAAAAA1AAEAAAADAAAAAAAyAAIAAAAHAAAAAAAzAAIAAAAHAAAAAAA0AAIAAAAHAAAAAAA1AAIAAAAHAAAAAAA=")
+tile_map_data = PackedByteArray("AAAQAAEAAAAEAAAAAAAUAAEAAAABAAAAAAARAAEAAAACAAAAAAASAAEAAAAAAAAAAAATAAEAAAADAAAAAAD+/wEAAAAAAAAAAAD//wEAAAABAAAAAAAAAAEAAAACAAAAAAABAAEAAAAAAAAAAAACAAEAAAADAAAAAAADAAEAAAAAAAAAAAAEAAEAAAABAAAAAAAFAAEAAAADAAAAAAAGAAEAAAAAAAAAAAAHAAEAAAABAAAAAAAIAAEAAAACAAAAAAAJAAEAAAADAAAAAAAKAAEAAAAAAAAAAAALAAEAAAACAAAAAAAMAAEAAAAAAAAAAAANAAEAAAAFAAAAABAVAAEAAAAAAAAAAAAkAAEAAAADAAAAAAAWAAEAAAABAAAAAAAYAAAAAAAAAAAAAAAZAP//AAAFAAAAAAAaAP//AAAAAAAAAAAbAP//AAABAAAAAAAcAP//AAADAAAAAAAdAP//AAAAAAAAAAAeAP//AAABAAAAAAAfAP//AAACAAAAAAAgAP//AAAAAAAAAAAhAAAAAAAGAAAAABAiAAAAAAACAAAAAAAlAAEAAAACAAAAAAAmAAEAAAAAAAAAAAAnAAEAAAACAAAAAAAoAAEAAAAEAAAAABAXAAAAAAAEAAAAAAAjAAAAAAAEAAAAABAXAAEAAAAGAAAAAAAZAAAAAAAGAAAAAAAjAAEAAAAGAAAAABAiAAEAAAAHAAAAAAAhAAEAAAAHAAAAAAAgAAAAAAAHAAAAAAAYAAEAAAAHAAAAAAAZAAEAAAAHAAAAAAAaAAEAAAAHAAAAAAAbAAEAAAAHAAAAAAAcAAEAAAAHAAAAAAAdAAEAAAAHAAAAAAAeAAEAAAAHAAAAAAAgAAEAAAAHAAAAAAAfAAEAAAAHAAAAAAAfAAAAAAAHAAAAAAAeAAAAAAAHAAAAAAAcAAAAAAAHAAAAAAAbAAAAAAAHAAAAAAAaAAAAAAAHAAAAAAAdAAAAAAAHAAAAAAAQAAIAAAAHAAAAAAARAAIAAAAHAAAAAAASAAIAAAAHAAAAAAATAAIAAAAHAAAAAAAUAAIAAAAHAAAAAAAVAAIAAAAHAAAAAAAWAAIAAAAHAAAAAAAXAAIAAAAHAAAAAAAjAAIAAAAHAAAAAAAkAAIAAAAHAAAAAAAlAAIAAAAHAAAAAAAmAAIAAAAHAAAAAAAnAAIAAAAHAAAAAAAoAAIAAAAHAAAAAAAsAAEAAAABAAAAAAArAAEAAAAFAAAAAAAvAAEAAAABAAAAAAAtAAEAAAADAAAAAAAuAAEAAAAAAAAAAAAwAAEAAAAAAAAAAAAxAAEAAAADAAAAAAArAAIAAAAHAAAAAAAsAAIAAAAHAAAAAAAtAAIAAAAHAAAAAAAuAAIAAAAHAAAAAAAvAAIAAAAHAAAAAAAwAAIAAAAHAAAAAAAxAAIAAAAHAAAAAAAyAAEAAAAAAAAAAAAzAAEAAAABAAAAAAA0AAEAAAACAAAAAAA1AAEAAAADAAAAAAAyAAIAAAAHAAAAAAAzAAIAAAAHAAAAAAA0AAIAAAAHAAAAAAA1AAIAAAAHAAAAAAAhAP//AAAFAAAAABA=")
 tile_set = SubResource("TileSet_v63yy")
 
 [node name="TileMapTop" type="TileMapLayer" parent="." unique_id=207242549]
@@ -146,46 +151,10 @@ position = Vector2(1984, -24)
 [node name="BottomFills" type="Node2D" parent="." unique_id=232028972]
 position = Vector2(896, 360)
 
-[node name="NoiseZone7" type="TextureRect" parent="BottomFills" unique_id=1485956875]
-offset_left = 1529.0
-offset_top = -41.0
-offset_right = 1854.0
-offset_bottom = 8.0
-texture = SubResource("NoiseTexture2D_fsoq6")
-expand_mode = 1
-stretch_mode = 1
-
-[node name="NoiseZone6" type="TextureRect" parent="BottomFills" unique_id=882075293]
-offset_left = 1986.0
-offset_top = -40.0
-offset_right = 2688.0
-offset_bottom = 9.0
-texture = SubResource("NoiseTexture2D_fsoq6")
-expand_mode = 1
-stretch_mode = 1
-
-[node name="NoiseZone5" type="TextureRect" parent="BottomFills" unique_id=1340062619]
-offset_left = 1338.0
-offset_top = -106.0
-offset_right = 1534.0
-offset_bottom = 8.0
-texture = SubResource("NoiseTexture2D_gfjph")
-expand_mode = 1
-stretch_mode = 1
-
-[node name="NoiseZone4" type="TextureRect" parent="BottomFills" unique_id=1320909605]
-offset_left = 834.0
-offset_top = -170.0
-offset_right = 1342.0
-offset_bottom = 8.0
-texture = SubResource("NoiseTexture2D_fsoq6")
-expand_mode = 1
-stretch_mode = 1
-
-[node name="NoiseZone3" type="TextureRect" parent="BottomFills" unique_id=1208082047]
-offset_left = 705.0
-offset_top = -106.0
-offset_right = 901.0
+[node name="NoiseZone1" type="TextureRect" parent="BottomFills" unique_id=317113022]
+offset_left = -894.0
+offset_top = -42.0
+offset_right = 126.0
 offset_bottom = 8.0
 texture = SubResource("NoiseTexture2D_fsoq6")
 expand_mode = 1
@@ -200,11 +169,47 @@ texture = SubResource("NoiseTexture2D_fsoq6")
 expand_mode = 1
 stretch_mode = 1
 
-[node name="NoiseZone1" type="TextureRect" parent="BottomFills" unique_id=317113022]
-offset_left = -894.0
-offset_top = -42.0
-offset_right = 126.0
+[node name="NoiseZone3" type="TextureRect" parent="BottomFills" unique_id=1208082047]
+offset_left = 705.0
+offset_top = -106.0
+offset_right = 847.0
 offset_bottom = 8.0
+texture = SubResource("NoiseTexture2D_fsoq6")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="NoiseZone4" type="TextureRect" parent="BottomFills" unique_id=1320909605]
+offset_left = 834.0
+offset_top = -170.0
+offset_right = 1406.0
+offset_bottom = 8.0
+texture = SubResource("NoiseTexture2D_fsoq6")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="NoiseZone5" type="TextureRect" parent="BottomFills" unique_id=1340062619]
+offset_left = 1397.0
+offset_top = -106.0
+offset_right = 1534.0
+offset_bottom = 8.0
+texture = SubResource("NoiseTexture2D_gfjph")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="NoiseZone6" type="TextureRect" parent="BottomFills" unique_id=1485956875]
+offset_left = 1529.0
+offset_top = -41.0
+offset_right = 1854.0
+offset_bottom = 8.0
+texture = SubResource("NoiseTexture2D_fsoq6")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="NoiseZone7" type="TextureRect" parent="BottomFills" unique_id=882075293]
+offset_left = 1986.0
+offset_top = -40.0
+offset_right = 2688.0
+offset_bottom = 9.0
 texture = SubResource("NoiseTexture2D_fsoq6")
 expand_mode = 1
 stretch_mode = 1
@@ -232,7 +237,9 @@ stretch_mode = 1
 [node name="Frost" parent="." unique_id=1540049218 instance=ExtResource("6_fsoq6")]
 position = Vector2(1435, 265)
 
-[node name="HintMove" type="Label" parent="." unique_id=140852306 node_paths=PackedStringArray("player")]
+[node name="Hints" type="Node2D" parent="." unique_id=1214036420]
+
+[node name="HintMove" type="Label" parent="Hints" unique_id=140852306 node_paths=PackedStringArray("player")]
 offset_left = 100.0
 offset_top = 170.0
 offset_right = 223.0
@@ -240,10 +247,10 @@ offset_bottom = 193.0
 theme_override_font_sizes/font_size = 12
 text = "Press A/D to move"
 script = ExtResource("11_j6jkn")
-player = NodePath("../Player")
+player = NodePath("../../Player")
 disappear_x = 250.0
 
-[node name="HintJump" type="Label" parent="." unique_id=19008602 node_paths=PackedStringArray("player")]
+[node name="HintJump" type="Label" parent="Hints" unique_id=19008602 node_paths=PackedStringArray("player")]
 offset_left = 350.0
 offset_top = 170.0
 offset_right = 473.0
@@ -251,10 +258,10 @@ offset_bottom = 193.0
 theme_override_font_sizes/font_size = 12
 text = "Press Space to Jump"
 script = ExtResource("11_j6jkn")
-player = NodePath("../Player")
+player = NodePath("../../Player")
 appear_x = 250.0
 
-[node name="HintJump2" type="Label" parent="." unique_id=2053690280 node_paths=PackedStringArray("player")]
+[node name="HintJump2" type="Label" parent="Hints" unique_id=2053690280 node_paths=PackedStringArray("player")]
 offset_left = 1072.0
 offset_top = 170.0
 offset_right = 1102.0
@@ -262,12 +269,12 @@ offset_bottom = 193.0
 theme_override_font_sizes/font_size = 12
 text = "Jump!"
 script = ExtResource("11_j6jkn")
-player = NodePath("../Player")
+player = NodePath("../../Player")
 appear_x = 964.0
 disappear_x = 1128.0
 fade_time = 0.4
 
-[node name="HintJump3" type="Label" parent="." unique_id=1799945234 node_paths=PackedStringArray("player")]
+[node name="HintJump3" type="Label" parent="Hints" unique_id=1799945234 node_paths=PackedStringArray("player")]
 offset_left = 1416.0
 offset_top = 170.0
 offset_right = 1446.0
@@ -275,27 +282,37 @@ offset_bottom = 193.0
 theme_override_font_sizes/font_size = 12
 text = "Jump!"
 script = ExtResource("11_j6jkn")
-player = NodePath("../Player")
+player = NodePath("../../Player")
 appear_x = 1304.0
 disappear_x = 1492.0
 fade_time = 0.4
 
-[node name="SubHint" type="Label" parent="HintJump3" unique_id=525052134 node_paths=PackedStringArray("player")]
+[node name="SubHint" type="Label" parent="Hints/HintJump3" unique_id=525052134 node_paths=PackedStringArray("player")]
 layout_mode = 0
 offset_left = -30.0
 offset_top = 17.0
 offset_right = 66.0
 offset_bottom = 30.0
 theme_override_font_sizes/font_size = 8
-text = "Tip: Avoid the longest horns"
+text = "Tip: Avoid the taller horns"
 script = ExtResource("11_j6jkn")
-player = NodePath("../../Player")
+player = NodePath("../../../Player")
 appear_x = 1304.0
 disappear_x = 1492.0
 fade_time = 0.4
 
-[node name="Moth" parent="." unique_id=842274902 instance=ExtResource("10_7smhd")]
-position = Vector2(2212, 138)
+[node name="HintJump4" type="Label" parent="Hints" unique_id=1954078872 node_paths=PackedStringArray("player")]
+offset_left = 1981.0
+offset_top = 95.0
+offset_right = 2051.0
+offset_bottom = 118.0
+theme_override_font_sizes/font_size = 12
+text = "Time your run"
+script = ExtResource("11_j6jkn")
+player = NodePath("../../Player")
+appear_x = 1800.0
+disappear_x = 1950.0
+fade_time = 0.4
 
 [node name="Player" parent="." unique_id=1823695065 instance=ExtResource("7_lq0d2")]
 position = Vector2(70.00001, 255)
@@ -319,6 +336,16 @@ offset_bottom = 11.5
 grow_horizontal = 2
 grow_vertical = 2
 text = "Ember Reached the Lantern!"
+
+[node name="RunLabel" type="Label" parent="UI" unique_id=1809311496]
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 103.0
+offset_bottom = 126.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 16
+text = "Run!!!"
+horizontal_alignment = 1
 
 [node name="PauseMenu" parent="." unique_id=670762068 instance=ExtResource("9_dumt4")]
 visible = false

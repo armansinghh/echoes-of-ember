@@ -1,4 +1,5 @@
 extends CharacterBody2D
+signal respawned
 
 const MAX_SPEED := 200.0
 const ACCEL := 1200.0
@@ -61,4 +62,5 @@ func respawn() -> void:
 	$Camera2D.snap_to_target()
 	dying = false
 	set_physics_process(true)
+	respawned.emit()
 	
