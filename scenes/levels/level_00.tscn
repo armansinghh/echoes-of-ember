@@ -118,8 +118,8 @@ repeat_size = Vector2(880, 0)
 repeat_times = 3
 
 [node name="Distant_Ruins" type="Sprite2D" parent="DistantRuins" unique_id=1217291922]
-position = Vector2(0, 90)
-scale = Vector2(1.5, 1.5)
+position = Vector2(0, 44.99999)
+scale = Vector2(1.5, 1.75)
 texture = ExtResource("3_j6jkn")
 centered = false
 
