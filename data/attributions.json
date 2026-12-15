@@ -1,0 +1,61 @@
+{
+  "assets": [
+    {
+      "id": "game",
+      "title": "Echoes of Ember",
+      "author": "Arman Singh",
+      "category": "person",
+      "role": "Game, art and code",
+      "url": "https://github.com/armansinghh/echoes-of-ember",
+      "license": "Code: MIT / Art: CC BY 4.0",
+      "license_url": "",
+      "acquired": "",
+      "proof": "LICENSE",
+      "show_in_credits": true,
+      "credits_text": ""
+    },
+    {
+      "id": "cave_theme",
+      "title": "Cave Theme",
+      "author": "Brandon75689",
+      "category": "music",
+      "role": "",
+      "url": "https://opengameart.org/content/cave-theme",
+      "license": "CC0 / OGA-BY 3.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "acquired": "2026-12-15",
+      "proof": "docs/licenses/cave_theme_2026-12-15.png",
+      "show_in_credits": true,
+      "credits_text": ""
+    },
+    {
+      "id": "mystery_quest",
+      "title": "Mystery Quest",
+      "author": "Font Diner, Inc. (Sideshow)",
+      "designer": "Dave \"Squid\" Cohen",
+      "category": "font",
+      "role": "",
+      "url": "https://fonts.google.com/specimen/Mystery+Quest",
+      "license": "SIL OFL 1.1",
+      "license_url": "https://openfontlicense.org",
+      "acquired": "2026-08-02",
+      "proof": "assets/fonts/OFL.txt",
+      "show_in_credits": true,
+      "credits_text": ""
+    },
+    {
+      "id": "godot",
+      "title": "Godot Engine",
+      "author": "Godot Engine contributors",
+      "category": "engine",
+      "role": "",
+      "url": "https://godotengine.org",
+      "license": "MIT",
+      "license_url": "https://godotengine.org/license/",
+      "acquired": "",
+      "proof": "",
+      "show_in_credits": true,
+      "credits_text": ""
+    }
+  ]
+}
