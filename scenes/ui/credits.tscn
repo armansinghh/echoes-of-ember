@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://c1h3dch4ldiy"]
+
+[ext_resource type="Script" uid="uid://b1mqcrr4jm4y0" path="res://scripts/ui/credits.gd" id="1_oap8i"]
+
+[node name="Credits" type="Control" unique_id=153847326]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_oap8i")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1779871506]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Lines" type="VBoxContainer" parent="." unique_id=298631817]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_constants/separation = 6
