@@ -2,6 +2,24 @@
 
 [ext_resource type="Script" uid="uid://b1mqcrr4jm4y0" path="res://scripts/ui/credits.gd" id="1_oap8i"]
 
+[sub_resource type="Gradient" id="Gradient_v63yy"]
+offsets = PackedFloat32Array(0, 0.15598291, 0.64316237, 1)
+colors = PackedColorArray(1, 0.75686276, 0.30980393, 0, 1, 0.75686276, 0.30980393, 0.8235294, 1, 0.41568628, 0.101960786, 0.627451, 1, 0.41568628, 0.101960786, 0)
+
+[sub_resource type="Gradient" id="Gradient_oap8i"]
+colors = PackedColorArray(0, 0, 0, 0, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_v63yy"]
+gradient = SubResource("Gradient_oap8i")
+height = 48
+fill_from = Vector2(0, 1)
+fill_to = Vector2(0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_jkvjv"]
+gradient = SubResource("Gradient_oap8i")
+height = 48
+fill_to = Vector2(0, 1)
+
 [node name="Credits" type="Control" unique_id=153847326]
 layout_mode = 3
 anchors_preset = 15
@@ -21,8 +39,60 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0, 0, 0, 1)
 
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=540491005]
+position = Vector2(320, 370)
+lifetime = 7.0
+preprocess = 3.0
+randomness = 0.3
+emission_shape = 3
+emission_rect_extents = Vector2(320, 8)
+direction = Vector2(0, -1)
+spread = 15.0
+gravity = Vector2(0, -3)
+initial_velocity_min = 12.0
+initial_velocity_max = 28.0
+scale_amount_max = 2.0
+color_ramp = SubResource("Gradient_v63yy")
+
 [node name="Lines" type="VBoxContainer" parent="." unique_id=298631817]
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
 theme_override_constants/separation = 6
+
+[node name="TopFade" type="TextureRect" parent="." unique_id=399144318]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+grow_horizontal = 2
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_v63yy")
+
+[node name="BottomFade" type="TextureRect" parent="." unique_id=600854314]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -48.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_jkvjv")
+
+[node name="SkipHint" type="Label" parent="." unique_id=762892002]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -75.0
+offset_top = -34.0
+offset_right = -28.0
+offset_bottom = -20.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.41960785, 0.44705883, 0.53333336, 0.627451)
+theme_override_font_sizes/font_size = 10
+text = "Esc to skip"
