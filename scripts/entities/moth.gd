@@ -15,6 +15,7 @@ var origin: Vector2
 var tween: Tween
 
 func _ready() -> void:
+	add_to_group("moths")
 	origin = global_position
 	body_entered.connect(_on_body_entered)
 	player.respawned.connect(reset)
@@ -26,7 +27,6 @@ func reset() -> void:
 		tween.kill()
 	state = State.HIDDEN
 	global_position = origin
-	modulate.a = 1.0
 	z_index = 0
 	hide()
 
@@ -43,13 +43,27 @@ func _physics_process(delta: float) -> void:
 	elif state == State.CHASING:
 		var to_player := player.global_position - global_position
 		if to_player.length() > give_up_distance:
-			state = State.GONE
-			tween = create_tween()
-			tween.tween_property(self, "modulate:a", 0.0, 1.0)
-			tween.tween_callback(hide)
+			return_home()
 		else:
 			global_position += to_player.normalized() * chase_speed * delta
 			sprite.flip_h = to_player.x < 0.0
+
+func return_home() -> void:
+	if state == State.GONE:
+		return
+	var was_hidden := state == State.HIDDEN
+	state = State.GONE
+	if was_hidden:
+		return
+	if tween:
+		tween.kill()
+	var exit_point := origin + emerge_offset
+	sprite.flip_h = exit_point.x < global_position.x
+	tween = create_tween()
+	tween.tween_property(self, "global_position", exit_point, global_position.distance_to(exit_point) / chase_speed)
+	tween.tween_callback(func(): z_index = 0)
+	tween.tween_property(self, "global_position", origin, 0.8)
+	tween.tween_callback(hide)
 
 func _on_body_entered(body: Node2D) -> void:
 	if state == State.CHASING and body == player:

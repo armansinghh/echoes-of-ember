@@ -19,7 +19,8 @@ func _ready() -> void:
 	$Lantern.reached.connect(_on_lantern_reached)
 
 func _on_lantern_reached() -> void:
+	get_tree().call_group("moths", "return_home")
 	win_label.show()
 	$Player.set_physics_process(false)
-	await get_tree().create_timer(1.5).timeout
+	await get_tree().create_timer(3.0).timeout
 	SceneTransition.change_scene("res://scenes/ui/level_select.tscn")
