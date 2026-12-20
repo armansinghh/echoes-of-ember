@@ -7,9 +7,9 @@
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_e6o37"]
 shader = ExtResource("4_g47g4")
-shader_parameter/blur = 2.000000095
-shader_parameter/dim = 0.450000021375
-shader_parameter/vignette = 0.750000035625
+shader_parameter/blur = 2.250000106875
+shader_parameter/dim = 0.6000000285
+shader_parameter/vignette = 1.0
 shader_parameter/tint = Color(0, 0, 0, 1)
 
 [node name="MenuBackground" type="Node2D" unique_id=1958702923]
