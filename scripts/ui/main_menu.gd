@@ -17,7 +17,7 @@ func _on_play() -> void:
 	SceneTransition.change_scene("res://scenes/ui/level_select.tscn")
 
 func _on_options() -> void:
-	pass # placeholder
+	SceneTransition.change_scene("res://scenes/ui/options.tscn")
 
 func _on_credits() -> void:
 	SceneTransition.change_scene("res://scenes/ui/credits.tscn")
