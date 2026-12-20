@@ -27,6 +27,8 @@ func snap_to_target() -> void:
 	global_position = _snap(cam_pos)
 
 func shake(strength: float, duration: float) -> void:
+	if not Settings.screen_shake:
+		return
 	shake_strength = strength
 	shake_total = duration
 	shake_time = duration
