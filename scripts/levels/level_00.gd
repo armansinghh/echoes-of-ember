@@ -10,7 +10,7 @@ extends Node2D
 func _ready() -> void:
 	var rect: Rect2i = tile_map.get_used_rect()
 	var cell: Vector2i = tile_map.tile_set.tile_size
-
+	SoundManager.play_music(preload("res://assets/sounds/music/012_Sirens_in_Darkness.mp3"))
 	camera.limit_left = 0
 	camera.limit_top = -headroom
 	camera.limit_right = (rect.end.x * cell.x) + int(tile_map.position.x)
