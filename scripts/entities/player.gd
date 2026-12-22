@@ -3,6 +3,8 @@ signal respawned
 
 @export var step_left: AudioStream
 @export var step_right: AudioStream
+@export var jump_sound: AudioStream
+@export var death_sound: AudioStream
 
 const MAX_SPEED := 200.0
 const ACCEL := 1200.0
@@ -50,6 +52,7 @@ func _physics_process(delta: float) -> void:
 
 	if Input.is_action_just_pressed("jump") and is_on_floor():
 		velocity.y = JUMP_VELOCITY
+		SoundManager.play_sfx(jump_sound, 0.05, -20.0)
 
 	move_and_slide()
 
@@ -57,7 +60,7 @@ func _physics_process(delta: float) -> void:
 		respawn()
 
 func _step() -> void:
-	SoundManager.play_sfx(step_left if step_index == 0 else step_right, 0.08, -18.0)
+	SoundManager.play_sfx(step_left if step_index == 0 else step_right, 0.08, -16.0)
 	step_index = 1 - step_index
 
 func _on_ember_frame() -> void:
@@ -70,6 +73,7 @@ func die() -> void:
 	if dying:
 		return
 	dying = true
+	SoundManager.play_sfx(death_sound, 0.0, 0.0)
 	set_physics_process(false)
 	ember.modulate = Color(1.0, 0.45, 0.45)
 	$Camera2D.shake(8.0, 0.4)
