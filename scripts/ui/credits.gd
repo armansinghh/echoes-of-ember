@@ -1,8 +1,10 @@
 extends Control
 
+@export var music: AudioStream
+
 const SPEED := 30.0
-const ORDER := ["person", "music", "font", "engine", "thanks"]
-const HEADINGS := {"music": "Music", "font": "Font", "engine": "Engine", "thanks": "Special thanks"}
+const ORDER := ["person", "music", "sfx" , "font", "engine", "thanks"]
+const HEADINGS := {"music": "Music", "sfx":"SFX" , "font": "Font", "engine": "Engine", "thanks": "Special thanks"}
 const GOLD := Color("ffc14f")
 const WHITE := Color("e8eaf0")
 const MUTED := Color("6b7288", 0.7)
@@ -11,6 +13,7 @@ const MUTED := Color("6b7288", 0.7)
 @onready var skip_hint: Label = $SkipHint
 
 func _ready() -> void:
+	SoundManager.play_music(music)
 	var data = JSON.parse_string(FileAccess.get_file_as_string("res://data/attributions.json"))
 	if data:
 		_build(data["assets"])

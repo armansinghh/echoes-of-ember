@@ -44,14 +44,16 @@ func play_music(stream: AudioStream, fade := 1.0) -> void:
 	fade_tween = create_tween().set_parallel(true)
 
 	if old_player.playing:
-		fade_tween.tween_property(old_player, "volume_db", -40.0, fade)
+		fade_tween.tween_property(old_player, "volume_db", -80.0, fade)
 		fade_tween.tween_callback(old_player.stop).set_delay(fade)
 
 	if stream:
 		new_player.stream = stream
-		new_player.volume_db = -40.0 if fade > 0.0 else 0.0
+		new_player.volume_db = -80.0 if fade > 0.0 else 0.0
 		new_player.play()
 		fade_tween.tween_property(new_player, "volume_db", 0.0, fade)
+	else:
+		new_player.stop()
 
 func stop_music(fade := 1.0) -> void:
 	play_music(null, fade)

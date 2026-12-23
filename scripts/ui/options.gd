@@ -1,5 +1,7 @@
 extends Control
 
+@export var music: AudioStream
+
 const GOLD := Color("ffc14f")
 
 @onready var rows: VBoxContainer = $Rows
@@ -10,6 +12,7 @@ const GOLD := Color("ffc14f")
 @onready var back_button: Button = $Rows/BackButton
 
 func _ready() -> void:
+	SoundManager.play_music(music)
 	music_slider.value = Settings.music
 	sfx_slider.value = Settings.sfx
 	fullscreen_check.button_pressed = Settings.fullscreen

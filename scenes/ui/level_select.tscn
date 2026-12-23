@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dnosx54lpov5a"]
 
 [ext_resource type="Script" uid="uid://b47d8jwxjh331" path="res://scripts/ui/level_select.gd" id="1_p0wlc"]
+[ext_resource type="AudioStream" uid="uid://cykf14rien2dq" path="res://assets/sounds/music/Sirens_in_Darkness.ogg" id="2_7l8mc"]
 [ext_resource type="PackedScene" uid="uid://bt176k47j3ags" path="res://scenes/ui/menu_background.tscn" id="2_l0h45"]
 
 [node name="LevelSelect" type="Control" unique_id=632494934]
@@ -11,6 +12,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_p0wlc")
+music = ExtResource("2_7l8mc")
 
 [node name="MenuBackground" parent="." unique_id=1958702923 instance=ExtResource("2_l0h45")]
 

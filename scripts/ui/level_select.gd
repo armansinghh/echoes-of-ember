@@ -1,5 +1,7 @@
 extends Control
 
+@export var music: AudioStream
+
 const LEVELS := [
 	{"name": "Tutorial", "path": "res://scenes/levels/level_00.tscn"},
 	{"name": "Level 1", "path": "res://scenes/levels/level_01.tscn"},
@@ -28,6 +30,7 @@ var selected := 0
 var scroll := 0.0
 
 func _ready() -> void:
+	SoundManager.play_music(music)
 	back_button.focus_mode = Control.FOCUS_NONE
 	back_button.pressed.connect(_on_back)
 	for i in LEVELS.size():

@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://yl6cvq8xjnmj" path="res://scripts/levels/level_00.gd" id="1_76l1x"]
 [ext_resource type="Texture2D" uid="uid://bb46r0vjol0u3" path="res://assets/images/background/sky.png" id="2_cct7i"]
+[ext_resource type="AudioStream" uid="uid://dnbct7eejjxvl" path="res://assets/sounds/music/Underwater.ogg" id="2_fsoq6"]
 [ext_resource type="Texture2D" uid="uid://cidoqv8o5wjco" path="res://assets/images/background/distant-ruins.png" id="3_j6jkn"]
 [ext_resource type="Texture2D" uid="uid://beg1q3kg6c8vp" path="res://assets/images/background/mid-ruins.png" id="4_gfjph"]
 [ext_resource type="Texture2D" uid="uid://d35mist8036np" path="res://assets/images/environment/tiles.png" id="5_7smhd"]
@@ -104,6 +105,7 @@ color_ramp = SubResource("Gradient_gfjph")
 
 [node name="Level00" type="Node2D" unique_id=162729401]
 script = ExtResource("1_76l1x")
+music = ExtResource("2_fsoq6")
 
 [node name="SkyLayer" type="Parallax2D" parent="." unique_id=1341350797]
 scroll_scale = Vector2(0, 0)

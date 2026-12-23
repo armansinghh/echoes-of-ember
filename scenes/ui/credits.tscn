@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://c1h3dch4ldiy"]
 
 [ext_resource type="Script" uid="uid://b1mqcrr4jm4y0" path="res://scripts/ui/credits.gd" id="1_oap8i"]
+[ext_resource type="AudioStream" uid="uid://slsvnjwlmr3l" path="res://assets/sounds/music/arcticambienttheme.ogg" id="2_jkvjv"]
 
 [sub_resource type="Gradient" id="Gradient_v63yy"]
 offsets = PackedFloat32Array(0, 0.15598291, 0.64316237, 1)
@@ -28,6 +29,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_oap8i")
+music = ExtResource("2_jkvjv")
 
 [node name="Background" type="ColorRect" parent="." unique_id=1779871506]
 layout_mode = 1

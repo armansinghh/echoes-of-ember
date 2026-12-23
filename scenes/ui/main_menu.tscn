@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://blc58d4sklho"]
 
 [ext_resource type="Script" uid="uid://s2wdva4q1ff7" path="res://scripts/ui/main_menu.gd" id="1_ekxnf"]
+[ext_resource type="AudioStream" uid="uid://cykf14rien2dq" path="res://assets/sounds/music/Sirens_in_Darkness.ogg" id="2_1g8jr"]
 [ext_resource type="PackedScene" uid="uid://bt176k47j3ags" path="res://scenes/ui/menu_background.tscn" id="2_fe2o3"]
 
 [node name="MainMenu" type="Control" unique_id=422912423]
@@ -11,6 +12,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_ekxnf")
+music = ExtResource("2_1g8jr")
 
 [node name="MenuBackground" parent="." unique_id=1958702923 instance=ExtResource("2_fe2o3")]
 
