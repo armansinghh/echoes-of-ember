@@ -1,5 +1,7 @@
 extends Node
 
+const CLICK := preload("res://assets/sounds/sfx/click.wav")
+
 var music_players: Array[AudioStreamPlayer] = []
 var active_idx := 0
 var current_track: AudioStream
@@ -12,6 +14,22 @@ func _ready() -> void:
 		p.bus = &"Music" if AudioServer.get_bus_index(&"Music") != -1 else &"Master"
 		add_child(p)
 		music_players.append(p)
+	get_tree().node_added.connect(_on_node_added)
+
+func _on_node_added(node: Node) -> void:
+	if node is BaseButton:
+		node.pressed.connect(_click)
+	if node is BaseButton or node is Range:
+		var born := Time.get_ticks_msec()
+		node.focus_entered.connect(func():
+			if Time.get_ticks_msec() - born > 200:
+				play_sfx(CLICK, 0.03, -16.0))
+
+func _click() -> void:
+	play_sfx(CLICK, 0.03, -8.0)
+	
+func play_click(quiet := false) -> void:
+	play_sfx(CLICK, 0.03, -12.0 if quiet else -8.0)
 
 func play_music(stream: AudioStream, fade := 1.0) -> void:
 	if stream == current_track and music_players[active_idx].playing:

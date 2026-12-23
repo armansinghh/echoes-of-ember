@@ -89,9 +89,9 @@ func _layout() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("move_right", true) or event.is_action_pressed("ui_right", true):
-		selected = mini(selected + 1, LEVELS.size() - 1)
+		_move(1)
 	elif event.is_action_pressed("move_left", true) or event.is_action_pressed("ui_left", true):
-		selected = maxi(selected - 1, 0)
+		_move(-1)
 	elif event.is_action_pressed("ui_accept") or event.is_action_pressed("jump"):
 		_play()
 	elif event.is_action_pressed("ui_cancel"):
@@ -102,11 +102,19 @@ func _on_card_input(event: InputEvent, i: int) -> void:
 		if i == selected:
 			_play()
 		else:
+			SoundManager.play_click(true)
 			selected = i
+
+func _move(step: int) -> void:
+	var next := clampi(selected + step, 0, LEVELS.size() - 1)
+	if next != selected:
+		SoundManager.play_click(true)
+	selected = next
 
 func _play() -> void:
 	var path: String = LEVELS[selected]["path"]
 	if ResourceLoader.exists(path):
+		SoundManager.play_click()
 		SceneTransition.change_scene(path)
 
 func _on_back() -> void:
