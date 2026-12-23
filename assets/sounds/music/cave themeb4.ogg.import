@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://bu7k6n86peltj"
+path="res://.godot/imported/cave themeb4.ogg-3fc7d95e84b9d49a5c589096c0ba7f09.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets/sounds/bgm/cave themeb4.ogg"
+dest_files=["res://.godot/imported/cave themeb4.ogg-3fc7d95e84b9d49a5c589096c0ba7f09.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
