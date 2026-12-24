@@ -6,24 +6,48 @@ var music_players: Array[AudioStreamPlayer] = []
 var active_idx := 0
 var current_track: AudioStream
 var fade_tween: Tween
+var initial_focus := true
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+
 	for i in 2:
 		var p := AudioStreamPlayer.new()
 		p.bus = &"Music" if AudioServer.get_bus_index(&"Music") != -1 else &"Master"
 		add_child(p)
 		music_players.append(p)
+
 	get_tree().node_added.connect(_on_node_added)
+	_register_existing()
+
+
+func _register_existing() -> void:
+	for node in get_tree().root.find_children("*", "BaseButton", true, false):
+		_connect_ui_sounds(node)
+		
+	for node in get_tree().root.find_children("*", "Range", true, false):
+			_connect_ui_sounds(node)
 
 func _on_node_added(node: Node) -> void:
-	if node is BaseButton:
-		node.pressed.connect(_click)
 	if node is BaseButton or node is Range:
-		var born := Time.get_ticks_msec()
-		node.focus_entered.connect(func():
-			if Time.get_ticks_msec() - born > 200:
-				play_sfx(CLICK, 0.03, -16.0))
+		_connect_ui_sounds.call_deferred(node)
+
+func _connect_ui_sounds(node: Node) -> void:
+	if not is_instance_valid(node):
+		return
+
+	if node is BaseButton:
+		if not node.pressed.is_connected(_click):
+			node.pressed.connect(_click)
+
+	if node is BaseButton or node is Range:
+		if not node.focus_entered.is_connected(_on_focus_entered):
+			node.focus_entered.connect(_on_focus_entered)
+
+func _on_focus_entered() -> void:
+	if initial_focus:
+		return
+	play_sfx(CLICK, 0.03, -16.0)
 
 func _click() -> void:
 	play_sfx(CLICK, 0.03, -8.0)

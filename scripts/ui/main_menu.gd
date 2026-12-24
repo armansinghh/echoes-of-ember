@@ -14,6 +14,7 @@ func _ready() -> void:
 	credits_button.pressed.connect(_on_credits)
 	quit_button.pressed.connect(get_tree().quit)
 	play_button.grab_focus()
+	SoundManager.initial_focus = false
 
 func _on_play() -> void:
 	SceneTransition.change_scene("res://scenes/ui/level_select.tscn")
