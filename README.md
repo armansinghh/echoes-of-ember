@@ -7,7 +7,7 @@ A pixel art platformer where you guide a tiny flame through frozen, leaking ruin
 
 
 ## What is it
-ember is a little flame carrying her own fire. the ruins he's walking through are cold, and wet, and trying to put her out. get across the platforms, dodge the frost and the dripping ceilings, reach the lantern.
+Ember is a little soul carrying her own flame. the ruins she's walking through are cold, and wet, and trying to put her out. get across the platforms, dodge the frost and the dripping ceilings, reach the lantern.
 
 i started this in pygame because i wanted to understand how a platformer actually works under a game engine (physics, camera, scenes, all of it), so most of the engine stuff here is done with pygame-ce
 
